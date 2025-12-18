@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aathvi Hospitals — Antenatal Birthing Class</title>
+
+    <style>
+      :root {
+        --primary: #9e0d70;
+        --bg: #f4f8f8;
+        --card: #ffffff;
+        --border: #e5e7eb;
+        --text: #1f2937;
+        --muted: #6b7280;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #eaf5f5, #fce3ec);
+        padding: 20px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 900px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .header h1 {
+        color: var(--primary);
+        font-size: 28px;
+        margin-bottom: 5px;
+      }
+
+      .header p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+
+      .section {
+        margin-bottom: 30px;
+      }
+
+      .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 15px;
+        border-left: 4px solid var(--primary);
+        padding-left: 10px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        font-size: 14px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      textarea {
+        resize: none;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(42, 123, 122, 0.12);
+      }
+
+      .full {
+        grid-column: span 2;
+      }
+
+      .radio-group {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+
+      .checkbox {
+        font-size: 14px;
+        color: var(--text);
+      }
+
+      .submit-btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 30px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+
+      .submit-btn:hover {
+        background: #236968;
+      }
+
+      @media (max-width: 768px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .full {
+          grid-column: span 1;
+        }
+        .header h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="./AATHVI HOSPITAL LOGO-01.webp" class="logo" alt="" />
+        <h1>ANTENATAL BIRTHING CLASS – REGISTRATION FORM</h1>
+        <p>Department of Obstetrics & Gynaecology</p>
+      </div>
+
+      <div class="card">
+        <form id="regForm" onsubmit="return handleSubmit(event)">
+          <!-- Participant -->
+          <div class="section">
+            <div class="section-title">Participant Details</div>
+            <div class="grid">
+              <!-- <input
+                type="text"
+                name="hospital"
+                placeholder="Hospital Name"
+                required
+              /> -->
+              <input
+                type="text"
+                name="name"
+                placeholder="Pregnant Woman Name"
+                required
+              />
+              <input type="number" name="age" placeholder="Age" />
+              <input type="text" name="op" placeholder="Hospital ID / OP No" />
+              <input
+                type="tel"
+                name="contact"
+                placeholder="Contact Number"
+                required
+              />
+              <input
+                type="tel"
+                name="alt_contact"
+                placeholder="Alternate Contact"
+              />
+              <textarea
+                class="full"
+                rows="3"
+                name="address"
+                placeholder="Address"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Pregnancy -->
+          <div class="section">
+            <div class="section-title">Pregnancy Details</div>
+            <div class="grid">
+              <input type="text" name="gravida" placeholder="Gravida / Para" />
+              <input
+                type="number"
+                name="weeks"
+                placeholder="Gestation (Weeks)"
+              />
+              <input type="date" name="edd" />
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="risk" value="Low Risk" /> Low
+                  Risk</label
+                >
+                <label
+                  ><input type="radio" name="risk" value="High Risk" /> High
+                  Risk</label
+                >
+              </div>
+              <textarea
+                class="full"
+                rows="2"
+                name="complication"
+                placeholder="Medical / Obstetric Complications (if any)"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Partner -->
+          <div class="section">
+            <div class="section-title">Birth Partner (Optional)</div>
+            <div class="grid">
+              <input type="text" name="partner" placeholder="Partner Name" />
+              <input type="text" name="relation" placeholder="Relationship" />
+              <input
+                type="tel"
+                name="partner_contact"
+                placeholder="Partner Contact"
+              />
+            </div>
+          </div>
+
+          <!-- Class -->
+          <div class="section">
+            <div class="section-title">🗓 Class Preference</div>
+            <div class="grid">
+              <input type="date" name="batch_date" />
+              <div class="radio-group">
+                <label
+                  ><input type="radio" name="time" value="Morning" />
+                  Morning</label
+                >
+                <label
+                  ><input type="radio" name="time" value="Afternoon" />
+                  Afternoon</label
+                >
+                <label
+                  ><input type="radio" name="time" value="Evening" />
+                  Evening</label
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Consent -->
+          <div class="section">
+            <div class="section-title">Declaration</div>
+            <label class="checkbox">
+              <input type="checkbox" required />
+              I confirm the above information is true and I agree to follow
+              medical guidance.
+            </label>
+          </div>
+
+          <button class="submit-btn" type="submit">Submit Registration</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      async function handleSubmit(e) {
+        e.preventDefault();
+
+        const form = document.getElementById("regForm");
+        const btn = form.querySelector("button");
+
+        // 🔹 BASIC VALIDATION
+        const requiredFields = form.querySelectorAll("[required]");
+        for (let field of requiredFields) {
+          if (!field.value.trim()) {
+            alert("⚠️ Please fill all required fields.");
+            field.focus();
+            return;
+          }
+        }
+
+        // 🔹 PHONE NUMBER VALIDATION (India)
+        const phone = form.querySelector('input[name="contact"]').value;
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+          alert("⚠️ Please enter a valid 10-digit mobile number.");
+          return;
+        }
+
+        // 🔹 CONSENT CHECK
+        const consent = form.querySelector('input[type="checkbox"]');
+        if (!consent.checked) {
+          alert("⚠️ Please accept the declaration.");
+          return;
+        }
+
+        // 🔹 PREPARE DATA
+        const formData = new FormData(form);
+        const params = new URLSearchParams(formData);
+
+        const scriptURL =
+          "https://script.google.com/macros/s/AKfycbwBfnChSYFRG994VdvsEMM0BHgyGe8PqAX3BDbewt9mOvpo0StD4dQLrDxxnckl704/exec";
+
+        try {
+          // 🔹 BUTTON STATE
+          btn.disabled = true;
+          btn.textContent = "Submitting...";
+
+          const response = await fetch(scriptURL, {
+            method: "POST",
+            body: params,
+            redirect: "follow",
+          });
+
+          const result = await response.json();
+
+          if (result.result === "success") {
+            alert("✅ Registration submitted successfully!");
+
+            // 🔹 RESET FORM AFTER SUCCESS
+            form.reset();
+          } else {
+            alert("⚠️ Submission failed. Please try again.");
+          }
+        } catch (error) {
+          alert("🚫 Network error. Please check your internet.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Submit Registration";
+        }
+      }
+    </script>
+  </body>
+</html>
